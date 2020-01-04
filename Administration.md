@@ -45,3 +45,17 @@ server {
 ```
 
 ## apache
+(needs a2enmod headers)
+Add Header set to your apache conf, e.g.
+```
+<Directory /var/www>
+  # some other apache code here, if any
+  # set origin to allow
+  Header set Access-Control-Allow-Origin "https://ttrss.thescientist.eu"
+  # set all headers needed, wildcard does not work!
+  Header set Access-Control-Allow-Headers "DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization"
+  # set allowed methods (GET,PUT,POST,OPTIONS,..) or * for all
+  Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+  # some other apache code here, if any
+</Directory>
+```
